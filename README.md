@@ -70,9 +70,42 @@ Recommended off-chain reporting requirements:
 ## Build
 
 ```bash
-cd anchor
 bash scripts/build.sh
 ```
+
+The default build currently produces the on-chain program binary and skips IDL
+generation. This keeps the local toolchain path reproducible while the IDL flow
+is still being stabilized.
+
+## Checks
+
+```bash
+bash scripts/verify-config.sh
+bash scripts/test.sh
+```
+
+You can run the same entry points through Anchor:
+
+```bash
+anchor run config_check
+anchor run test
+```
+
+On Windows, use the WSL-backed test entrypoint instead of trying to run the
+toolchain natively in PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\test-wsl.ps1
+```
+
+Inside an Ubuntu WSL shell, the equivalent command is:
+
+```bash
+bash scripts/test-wsl.sh
+```
+
+The WSL scripts discover the repository root from their own location, so they
+do not rely on a hard-coded `/mnt/...` path.
 
 ## Localnet Deploy
 
@@ -88,13 +121,53 @@ In another terminal, run:
 bash scripts/deploy-local.sh
 ```
 
+The localnet scripts keep generated keys under `.localnet/` and do not overwrite
+your default Solana wallet file.
+
+For a full local deployment rehearsal that builds the program, starts a fresh
+validator, deploys the `.so`, and verifies the deployed program metadata:
+
+```bash
+bash scripts/rehearse-local-deploy.sh
+```
+
+On Windows, run the same rehearsal through WSL:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\rehearse-local-deploy.ps1
+```
+
+Deployment rehearsal now also checks that `target/deploy/token_release-keypair.json`
+matches the program `declare_id!`. If those values differ, the rehearsal stops
+before deploy because the program would otherwise be published under the wrong
+address.
+
 The current program id is:
 
 ```text
-ETUMkrsgrm3CmkH6FftWdHuokQLpDanbdCLzvh92LkKp
+2yE9Wk2HPWEop73zYsCxY3sxGjXd9zsRGhys6VLygDTt
 ```
 
 It is set in both `Anchor.toml` and `declare_id!`.
+
+## Devnet CLI
+
+For direct Devnet interaction from WSL:
+
+```bash
+bash scripts/devnet-cli.sh show-config --mint <MINT_ADDRESS>
+bash scripts/devnet-cli.sh initialize --mint <MINT_ADDRESS>
+bash scripts/devnet-cli.sh deposit-founder-allocation --mint <MINT_ADDRESS>
+```
+
+On Windows:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\devnet-cli.ps1 show-config --mint <MINT_ADDRESS>
+```
+
+The CLI uses `/root/.config/solana/id.json` by default and targets Devnet
+unless `--rpc-url` or `--keypair` is overridden.
 
 See `DEPLOYMENT_CHECKLIST.md` for the technical team permanent freeze steps and
 the founder vault deployment checks.

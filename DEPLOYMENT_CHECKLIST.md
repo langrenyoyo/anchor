@@ -54,10 +54,19 @@ account can be frozen.
 
 Before deployment:
 
-- Replace the placeholder program id in `Anchor.toml`.
-- Replace the placeholder program id in `programs/token_release/src/lib.rs`.
-- Rebuild the program and confirm the generated IDL matches the deployed
-  program id.
+- Confirm the program id in `Anchor.toml` matches `declare_id!` in
+  `programs/token_release/src/lib.rs`.
+- Confirm `target/deploy/token_release-keypair.json` resolves to the same
+  program id before any deploy or rehearsal step.
+- Run `bash scripts/verify-config.sh`.
+- Rebuild the program from a pinned toolchain before deployment.
+- On Windows hosts, prefer running verification and tests through WSL with
+  `powershell -ExecutionPolicy Bypass -File .\scripts\test-wsl.ps1`.
+- Before devnet/mainnet steps, run a local deployment rehearsal with
+  `powershell -ExecutionPolicy Bypass -File .\scripts\rehearse-local-deploy.ps1`
+  or `bash scripts/rehearse-local-deploy.sh`.
+- If your release process depends on an IDL artifact, generate and review that
+  artifact separately because the default local build currently skips IDL output.
 
 Program workflow:
 

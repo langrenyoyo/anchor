@@ -6,7 +6,10 @@ seeds = false
 skip-lint = false
 
 [programs.localnet]
-token_release = "ETUMkrsgrm3CmkH6FftWdHuokQLpDanbdCLzvh92LkKp"
+token_release = "2yE9Wk2HPWEop73zYsCxY3sxGjXd9zsRGhys6VLygDTt"
+
+[programs.devnet]
+token_release = "2yE9Wk2HPWEop73zYsCxY3sxGjXd9zsRGhys6VLygDTt"
 
 [registry]
 url = "https://api.apr.dev"
@@ -16,4 +19,8 @@ cluster = "Localnet"
 wallet = "~/.config/solana/id.json"
 
 [scripts]
-test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
+test = "bash scripts/test.sh"
+config_check = "bash scripts/verify-config.sh"
+localnet_validator = "bash scripts/local-validator.sh"
+localnet_deploy = "bash scripts/deploy-local.sh"
+localnet_rehearsal = "bash scripts/rehearse-local-deploy.sh"

@@ -1,7 +1,7 @@
 use anchor_lang::prelude::*;
 use anchor_spl::token::{self, Mint, Token, TokenAccount, Transfer};
 
-declare_id!("ETUMkrsgrm3CmkH6FftWdHuokQLpDanbdCLzvh92LkKp");
+declare_id!("2yE9Wk2HPWEop73zYsCxY3sxGjXd9zsRGhys6VLygDTt");
 
 const FOUNDER_ALLOCATION: u64 = 300_000_000;
 pub const TECH_TEAM_ALLOCATION: u64 = 100_000_000;

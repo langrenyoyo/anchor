@@ -1,0 +1,16 @@
+target/
+.localnet/
+
+# Local Solana keys and generated deployment artifacts.
+**/*keypair*.json
+**/payer.json
+**/buffer.json
+**/id.json
+
+# Logs and local process files.
+*.log
+*.pid
+
+# OS/editor noise.
+.DS_Store
+Thumbs.db

@@ -3,6 +3,9 @@
 This checklist captures the token distribution steps that must happen outside
 the Anchor program, plus the program setup steps for the founder release vault.
 
+Before final launch sign-off, also complete `MAINNET_LAUNCH_PARAMETERS.md` and
+`MAINNET_AUTHORITY_PLAN.md`.
+
 ## Addresses To Confirm
 
 - Mint: `<MINT_ADDRESS>`
@@ -26,6 +29,11 @@ the Anchor program, plus the program setup steps for the founder release vault.
 The technical team tokens are not locked by the Anchor program. They must be
 sent to the technical team associated token account, frozen, verified, and then
 made permanently frozen by disabling the mint freeze authority.
+
+Important precondition:
+
+- The mint must be created with a temporary freeze authority.
+- If the mint is created with no freeze authority, this permanent-freeze flow cannot be executed.
 
 Run this order exactly:
 

@@ -169,5 +169,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\devnet-cli.ps1 show-config --
 The CLI uses `/root/.config/solana/id.json` by default and targets Devnet
 unless `--rpc-url` or `--keypair` is overridden.
 
+For mainnet preparation, fill out
+`MAINNET_LAUNCH_PARAMETERS.md` before final launch approval.
+
 See `DEPLOYMENT_CHECKLIST.md` for the technical team permanent freeze steps and
 the founder vault deployment checks.
